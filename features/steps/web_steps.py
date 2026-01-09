@@ -1,0 +1,44 @@
+from behave import given, when, then
+from playwright.sync_api import expect
+
+# --- GIVEN STEPS ---
+
+
+@given('I am on the login page')
+def step_open_login_page(context):
+    context.page.goto("https://www.saucedemo.com/")
+
+# --- WHEN STEPS ---
+
+
+@when('I enter valid credentials')
+def step_enter_valid_credentials(context):
+    # Selectors found via inspecting the SauceDemo website
+    context.page.fill("#user-name", "standard_user")
+    context.page.fill("#password", "secret_sauce")
+
+
+@when('I enter invalid credentials')
+def step_enter_invalid_credentials(context):
+    context.page.fill("#user-name", "locked_out_user")
+    context.page.fill("#password", "wrong_password")
+
+
+@when('I click the login button')
+def step_click_login(context):
+    context.page.click("#login-button")
+
+# --- THEN STEPS ---
+
+
+@then('I should see the products page')
+def step_verify_login_success(context):
+    # Check if the URL contains 'inventory' indicating success
+    expect(context.page).to_have_url(
+        "https://www.saucedemo.com/inventory.html")
+
+
+@then('I should see an error message')
+def step_verify_error_message(context):
+    # Check if the error container is visible
+    expect(context.page.locator("[data-test='error']")).to_be_visible()
