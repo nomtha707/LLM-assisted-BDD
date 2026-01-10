@@ -8,7 +8,7 @@ import time
 @given('I am on the login page')
 def step_open_login_page(context):
     context.page.goto("https://www.saucedemo.com/")
-    time.sleep(1)
+    time.sleep(5)
 
 # --- WHEN STEPS ---
 
@@ -18,20 +18,20 @@ def step_enter_valid_credentials(context):
     # Selectors found via inspecting the SauceDemo website
     context.page.fill("#user-name", "standard_user")
     context.page.fill("#password", "secret_sauce")
-    time.sleep(1)
+    time.sleep(5)
 
 
 @when('I enter invalid credentials')
 def step_enter_invalid_credentials(context):
     context.page.fill("#user-name", "locked_out_user")
     context.page.fill("#password", "wrong_password")
-    time.sleep(1)
+    time.sleep(5)
 
 
 @when('I click the login button')
 def step_click_login(context):
     context.page.click("#login-button")
-    time.sleep(2)
+    time.sleep(6)
 
 # --- THEN STEPS ---
 
@@ -41,7 +41,7 @@ def step_verify_login_success(context):
     expect(context.page).to_have_url(
         "https://www.saucedemo.com/inventory.html")
     print("TEST PASSED: Logged in successfully!")
-    time.sleep(2)  
+    time.sleep(6)  
 
 
 @then('I should see an error message')
