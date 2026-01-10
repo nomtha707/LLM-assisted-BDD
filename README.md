@@ -12,7 +12,7 @@ This project is a functional testing prototype that leverages **Generative AI (G
 ## 🛠️ Tech Stack
 
 * **Language:** Python 3.x
-* **AI Model:** Google Gemini 1.5 Flash (via `google-genai` SDK)
+* **AI Model:** Google Gemini 2.5 Flash (via `google-genai` SDK)
 * **BDD Framework:** Behave
 * **Browser Automation:** Playwright
 * **Utilities:** Python-Dotenv (for security)
